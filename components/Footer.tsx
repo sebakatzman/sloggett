@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-cream">
+    <footer className="bg-ink pb-20 text-cream md:pb-0">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-5">
           <Logo />
@@ -75,7 +75,7 @@ export function Footer() {
 
       <div className="border-t border-cream/10">
         <div className="container-x flex flex-col justify-between gap-2 py-6 text-[13px] text-cream/50 sm:flex-row">
-          <span>© {new Date().getFullYear()} Hostería Sloggett · Ushuaia, Tierra del Fuego</span>
+          <span>© {new Date().getFullYear()} {site.name} · Tierra del Fuego</span>
           <span>Reservá directo y obtené la mejor tarifa</span>
         </div>
       </div>

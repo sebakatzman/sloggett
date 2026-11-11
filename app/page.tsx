@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { rooms } from "@/lib/rooms";
-import { whatsappLink } from "@/lib/site";
+import { rooms, houseRules } from "@/lib/rooms";
+import { googleMapsSearchUrl, site, whatsappLink } from "@/lib/site";
 import { Icon, type IconName } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
 
@@ -47,27 +47,76 @@ const familyPoints = [
   "Te ayudamos a armar salidas aptas para toda la familia",
 ];
 
+// Reseñas reales, con nombre y enlace a la publicación original.
 const reviews = [
   {
-    text: "¡Hermosísimo lugar! La ubicación es excelente, a pocas cuadras del centro, y las habitaciones son muy cómodas. Buenísimo el desayuno, con una vista única. La próxima vez que visite Ushuaia, ya sé dónde me voy a quedar.",
-    caption: "Huésped de la hostería",
+    name: "Sabrina Calvaroso",
+    source: "Google",
+    date: "hace 9 meses",
+    rating: 5,
+    text: "Mi estadía en el hostel fue muy buena. Está ubicado en una excelente zona, cerca del centro y del puerto, lo que hace todo muy accesible. El lugar es acogedor y tranquilo, ideal para descansar. Destaco especialmente la amabilidad del encargado, Andrés, siempre muy atento y predispuesto.",
+    href: "https://www.google.com/maps/contrib/106983973044865214710?hl=es-419",
   },
   {
-    text: "Excelentes habitaciones a un precio accesible para lo que es Ushuaia. El dueño es muy atento y amable. Viajando sola me sentí muy cómoda.",
-    caption: "Huésped · Viajó sola",
-  },
-  {
-    text: "¡Muchas gracias, Bruno, por tu atención! Limpieza 10 puntos, un lugar muy bien ubicado, seguro y tranquilo. Desayuno abundante. Pasamos tres días excelentes, muy recomendable.",
-    caption: "Huésped · Estadía de tres días",
+    name: "Verodc87",
+    source: "Tripadvisor",
+    date: "hace 3 años",
+    rating: 5,
+    text: "Hostería a muy buen precio con respecto a las otras que busqué. Desayuno simple, pero muy rico, las mejores medialunas que probé. El desayuno viene incluido con la habitación, pero podés usar el comedor para almorzar, cenar y hasta merendar lo que queda disponible de la mañana.",
+    href: "https://www.tripadvisor.es/ShowUserReviews-g312855-d628453-r880488707",
   },
 ];
+
+// Datos estructurados para que Google conecte la web con la ficha de Google Maps.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  name: site.name,
+  url: site.url,
+  image: `${site.url}/images/vistaalmar.jpeg`,
+  description:
+    "Hostería con vista al Canal Beagle en Ushuaia. 7 habitaciones con baño privado, calefacción y desayuno incluido.",
+  telephone: site.phoneDisplay,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.addressDetail.streetAddress,
+    postalCode: site.addressDetail.postalCode,
+    addressLocality: site.addressDetail.addressLocality,
+    addressRegion: site.addressDetail.addressRegion,
+    addressCountry: site.addressDetail.addressCountry,
+  },
+  checkinTime: "14:00",
+  checkoutTime: "11:00",
+  numberOfRooms: 7,
+  petsAllowed: false,
+  amenityFeature: [
+    { "@type": "LocationFeatureSpecification", name: "Desayuno incluido", value: true },
+    { "@type": "LocationFeatureSpecification", name: "Wi-Fi gratis", value: true },
+    { "@type": "LocationFeatureSpecification", name: "Calefacción", value: true },
+    { "@type": "LocationFeatureSpecification", name: "Estacionamiento gratis", value: true },
+  ],
+  sameAs: [`https://www.instagram.com/${site.instagram}`, site.facebook],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: site.googleRating,
+    reviewCount: site.googleReviewCount,
+    bestRating: 5,
+    worstRating: 1,
+  },
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+
       {/* Hero */}
       <section className="relative flex min-h-[760px] flex-col justify-between bg-ink">
-        <Photo label="Vista del canal de Beagle desde la hostería" src="/images/vistaalmar.jpeg" dark rounded={false} preload className="absolute! inset-0" />
+        <Photo label="Vista al Canal Beagle desde Hostería Sloggett Ushuaia" src="/images/vistaalmar.jpeg" dark rounded={false} preload className="absolute! inset-0" />
         <div className="absolute inset-0 bg-[rgba(16,36,46,.55)]" />
 
         <div className="container-x relative flex flex-col gap-6 pt-24 pb-10 lg:pt-[150px]">
@@ -144,8 +193,8 @@ export default function Home() {
             Una casa conocida en Ushuaia, en una nueva etapa
           </h2>
           <p className="text-lg leading-[1.7] text-muted">
-            La Hostería Sloggett lleva años recibiendo viajeros en Gobernador Campos, con vistas al
-            canal de Beagle y a la cordillera.
+            {site.name} lleva años recibiendo viajeros en la calle Gdor. Ernesto Manuel Campos, con
+            vistas al canal de Beagle y a la cordillera.
           </p>
           <p className="text-lg leading-[1.7] text-muted">
             Hoy vuelve a abrir con una gestión nueva y cercana. Mantenemos lo que siempre funcionó
@@ -157,10 +206,10 @@ export default function Home() {
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <Photo label="Mesa con vista al canal" src="/images/mesavistavertical.jpeg" className="h-[320px] sm:h-[440px]" sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Photo label="Mesa con vista al Canal Beagle en Hostería Sloggett Ushuaia" src="/images/mesavistavertical.jpeg" className="h-[320px] sm:h-[440px]" sizes="(min-width: 1024px) 25vw, 50vw" />
           <div className="flex flex-col gap-4 pt-10 sm:pt-[60px]">
-            <Photo label="Desayunador" src="/images/desayunadorpro.jpeg" className="h-[170px] sm:h-[240px]" sizes="(min-width: 1024px) 25vw, 50vw" />
-            <Photo label="Recepción" src="/images/recepcion.jpeg" className="h-[130px] sm:h-[184px]" sizes="(min-width: 1024px) 25vw, 50vw" />
+            <Photo label="Desayunador de Hostería Sloggett con vista al Canal Beagle, Ushuaia" src="/images/desayunadorpro.jpeg" className="h-[170px] sm:h-[240px]" sizes="(min-width: 1024px) 25vw, 50vw" />
+            <Photo label="Recepción de Hostería Sloggett Ushuaia" src="/images/recepcion.jpeg" className="h-[130px] sm:h-[184px]" sizes="(min-width: 1024px) 25vw, 50vw" />
           </div>
         </div>
       </section>
@@ -176,11 +225,11 @@ export default function Home() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:grid-rows-2">
-          <Photo label="Desayuno con vista" src="/images/personadesayunando.jpeg" className="col-span-2 h-64 lg:row-span-2 lg:h-full" sizes="(min-width: 1024px) 50vw, 100vw" />
-          <Photo label="Mesa de desayuno" src="/images/desayuno.jpeg" className="h-44 lg:h-56" sizes="(min-width: 1024px) 25vw, 50vw" />
-          <Photo label="Desayunador con vista" src="/images/desayunadorvista.jpeg" className="h-44 lg:h-56" sizes="(min-width: 1024px) 25vw, 50vw" />
-          <Photo label="Mesas del desayunador" src="/images/desayunadorconmesas.jpeg" className="h-44 lg:h-56" sizes="(min-width: 1024px) 25vw, 50vw" />
-          <Photo label="Medialunas caseras" src="/images/desayuno2.jpeg" className="h-44 lg:h-56" sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Photo label="Desayuno con vista al Canal Beagle en Hostería Sloggett Ushuaia" src="/images/personadesayunando.jpeg" className="col-span-2 h-64 lg:row-span-2 lg:h-full" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Photo label="Mesa de desayuno continental en Hostería Sloggett Ushuaia" src="/images/desayuno.jpeg" className="h-44 lg:h-56" sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Photo label="Desayunador con vista al Canal Beagle en Hostería Sloggett Ushuaia" src="/images/desayunadorvista.jpeg" className="h-44 lg:h-56" sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Photo label="Mesas del desayunador de Hostería Sloggett Ushuaia" src="/images/desayunadorconmesas.jpeg" className="h-44 lg:h-56" sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Photo label="Medialunas caseras del desayuno continental en Hostería Sloggett Ushuaia" src="/images/desayuno2.jpeg" className="h-44 lg:h-56" sizes="(min-width: 1024px) 25vw, 50vw" />
         </div>
       </section>
 
@@ -228,6 +277,21 @@ export default function Home() {
                   </div>
                 </div>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bueno saber */}
+      <section className="bg-navy text-cream">
+        <div className="container-x py-16 lg:py-20">
+          <h2 className="mb-10 font-serif text-3xl font-medium lg:text-4xl">Bueno saber antes de llegar</h2>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {houseRules.map((r) => (
+              <div key={r.title} className="border-t border-cream/15 pt-5">
+                <p className="mb-2 font-semibold text-gold-light">{r.title}</p>
+                <p className="text-[15px] leading-relaxed text-cream/75">{r.text}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -314,16 +378,39 @@ export default function Home() {
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {reviews.map((r) => (
-              <figure key={r.caption} className="card flex flex-col gap-5 bg-cream p-7">
+              <figure key={r.name} className="card flex flex-col gap-5 bg-cream p-7">
                 <div className="flex gap-1 text-gold">
-                  {Array.from({ length: 5 }).map((_, i) => (
+                  {Array.from({ length: r.rating }).map((_, i) => (
                     <Icon key={i} name="star" size={16} className="fill-current" />
                   ))}
                 </div>
                 <blockquote className="font-serif text-lg leading-relaxed text-ink">«{r.text}»</blockquote>
-                <figcaption className="mt-auto text-sm text-muted">{r.caption}</figcaption>
+                <figcaption className="mt-auto text-sm text-muted">
+                  <a href={r.href} target="_blank" rel="noopener noreferrer" className="font-medium text-ink hover:text-navy">
+                    {r.name}
+                  </a>{" "}
+                  · {r.source} · {r.date}
+                </figcaption>
               </figure>
             ))}
+
+            <a
+              href={googleMapsSearchUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card flex flex-col items-center justify-center gap-3 bg-navy p-7 text-center text-cream transition-colors hover:bg-ink"
+            >
+              <div className="flex gap-1 text-gold">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Icon key={i} name="star" size={18} className="fill-current" />
+                ))}
+              </div>
+              <p className="font-serif text-4xl font-medium">{site.googleRating}</p>
+              <p className="text-sm text-cream/75">{site.googleReviewCount} reseñas en Google</p>
+              <span className="link-underline border-gold-light text-gold-light">
+                Ver todas las reseñas <Icon name="arrow" />
+              </span>
+            </a>
           </div>
         </div>
       </section>

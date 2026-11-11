@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef } from "react";
-import { bookingEngineOrigin } from "@/lib/site";
+import { bookingEngineOrigin, site } from "@/lib/site";
 
 type ResizableFrame = HTMLIFrameElement & { iFrameResizer?: { removeListeners: () => void } };
 
@@ -94,7 +94,7 @@ export function BookingEngine({ src }: { src: string }) {
       <iframe
         ref={frameRef}
         id="hw-booking-frame"
-        title="Reservas online de Hostería Sloggett"
+        title={`Reservas online de ${site.name}`}
         src={src}
         className="block w-full border-0"
         style={{ height: 1100 }}

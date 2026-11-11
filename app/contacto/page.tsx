@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { site, whatsappLink } from "@/lib/site";
+import { pageMetadata, site, whatsappLink } from "@/lib/site";
 import { Icon, type IconName } from "@/components/Icon";
 import { ContactForm } from "./ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description: "Escribinos por WhatsApp o email. Hostería Sloggett, Ushuaia, Tierra del Fuego.",
-};
+export const metadata: Metadata = pageMetadata(
+  "Contacto",
+  `Escribinos por WhatsApp o email. ${site.name}, Tierra del Fuego.`,
+);
 
 const channels: { icon: IconName; label: string; value: string; href?: string }[] = [
   { icon: "pin", label: "Dirección", value: site.address },
@@ -22,6 +22,10 @@ const faqs = [
     a: "El aeropuerto de Ushuaia está a unos 10 minutos en taxi o remís. Si nos avisás tu horario de vuelo, te ayudamos a coordinar el traslado.",
   },
   {
+    q: "¿A cuánto está el centro de Ushuaia?",
+    a: "Estamos a pasos del centro: caminando llegás a la calle San Martín en 10 a 15 minutos.",
+  },
+  {
     q: "¿El desayuno está incluido?",
     a: "Sí, todas las tarifas incluyen desayuno continental, servido todos los días de 7:30 a 10:30 en el desayunador.",
   },
@@ -30,12 +34,16 @@ const faqs = [
     a: "El ingreso es de 14 a 24 h, de forma automática con códigos que te enviamos antes de tu llegada. El check-out es hasta las 11 h. Otros horarios se coordinan previamente, sujetos a disponibilidad.",
   },
   {
+    q: "¿Todas las habitaciones tienen vista al canal?",
+    a: "No todas. Según la categoría, la vista es al canal de Beagle o a las montañas; consultanos por disponibilidad de cada vista al reservar.",
+  },
+  {
     q: "¿Pueden alojarse chicos?",
     a: "Sí. Los bebés menores de 2 años no pagan y duermen con sus padres; desde los 2 años abonan como adultos. Las familias pueden alojarse combinando dos habitaciones en una misma reserva.",
   },
   {
     q: "¿Cómo se paga la reserva?",
-    a: "La reserva se confirma con el pago de una noche en concepto de seña. El saldo de la estadía se abona al momento del ingreso.",
+    a: "La reserva se confirma con el pago de una noche en concepto de seña. El saldo de la estadía se abona al momento del ingreso, en efectivo o con tarjeta, sin recargo.",
   },
   {
     q: "¿Cuál es la política de cancelación?",
@@ -47,9 +55,25 @@ const faqs = [
   },
 ];
 
+// Marcado FAQPage para que las preguntas puedan aparecer en los resultados de Google.
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default function ContactoPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
+
       <section className="container-x grid gap-12 py-16 lg:grid-cols-[1fr_520px] lg:gap-20 lg:py-24">
         <div className="flex flex-col gap-5">
           <span className="kicker">Contacto</span>
@@ -94,7 +118,7 @@ export default function ContactoPage() {
 
       <section className="container-x pb-16 lg:pb-24">
         <iframe
-          title="Ubicación de Hostería Sloggett"
+          title={`Ubicación de ${site.name}`}
           src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
           className="h-[420px] w-full rounded-lg border border-line"
           loading="lazy"

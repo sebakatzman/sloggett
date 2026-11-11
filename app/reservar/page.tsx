@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { bookingEngineUrl, whatsappLink, type BookingQuery } from "@/lib/site";
+import { bookingEngineUrl, pageMetadata, whatsappLink, type BookingQuery } from "@/lib/site";
 import { Icon } from "@/components/Icon";
 import { BookingEngine } from "./BookingEngine";
 
-export const metadata: Metadata = {
-  title: "Reservar",
-  description: "Reservá online en Hostería Sloggett: disponibilidad y tarifas en tiempo real.",
-};
+export const metadata: Metadata = pageMetadata(
+  "Reservar",
+  "Reservá online en Hostería Sloggett: disponibilidad y tarifas en tiempo real.",
+);
 
 function first(v: string | string[] | undefined) {
   return Array.isArray(v) ? v[0] : v;

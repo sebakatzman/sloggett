@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MobileCta } from "@/components/MobileCta";
+import { ogImage, site } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -14,13 +16,32 @@ const instrument = Instrument_Sans({
   subsets: ["latin"],
 });
 
+const defaultTitle = `${site.name} · Vista al Canal Beagle y desayuno incluido`;
+const defaultDescription =
+  "Siete habitaciones privadas con desayuno continental y vista al canal de Beagle, a pasos del centro de Ushuaia. Reservá online.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: "Hostería Sloggett · Ushuaia, Tierra del Fuego",
-    template: "%s · Hostería Sloggett",
+    default: defaultTitle,
+    template: `%s · ${site.name}`,
   },
-  description:
-    "Siete habitaciones privadas con desayuno continental y vista al canal de Beagle, a pasos del centro de Ushuaia. Reservá online.",
+  description: defaultDescription,
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    url: site.url,
+    siteName: site.name,
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [ogImage.url],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <MobileCta />
       </body>
     </html>
   );

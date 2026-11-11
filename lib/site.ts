@@ -1,15 +1,52 @@
-// TODO: reemplazar con los datos reales de la hostería
+import type { Metadata } from "next";
+
+// Nombre, dirección y URL deben coincidir exactamente con la ficha de Google Maps.
 export const site = {
-  name: "Hostería Sloggett",
+  name: "Hostería Sloggett Ushuaia",
   region: "Ushuaia · Tierra del Fuego",
-  address: "Gobernador Campos, Ushuaia, Tierra del Fuego",
+  address: "Gdor. Ernesto Manuel Campos 1310, V9410AWB Ushuaia, Tierra del Fuego",
+  addressDetail: {
+    streetAddress: "Gdor. Ernesto Manuel Campos 1310",
+    postalCode: "V9410AWB",
+    addressLocality: "Ushuaia",
+    addressRegion: "Tierra del Fuego",
+    addressCountry: "AR",
+  },
   whatsapp: "5492901521362",
   phoneDisplay: "+54 9 2901 52-1362",
   email: "reservas@hosteriasloggett.com",
   instagram: "hosteriasloggett",
+  facebook: "https://www.facebook.com/HOSTERIASLOGGETTUSHUAIA/",
   bookingUrl: "https://www.booking.com",
   mapQuery: "Hosteria Sloggett, Ushuaia",
+  url: "https://sloggett.com.ar",
+  // Nota real de Google Maps, confirmada por DKZ Studio (nov. 2026).
+  googleRating: 4.3,
+  googleReviewCount: 115,
 };
+
+export function googleMapsSearchUrl() {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
+}
+
+// Foto usada para las tarjetas de Open Graph / Twitter al compartir el sitio (WhatsApp, Instagram, etc).
+export const ogImage = {
+  url: "/images/vistaalmar.jpeg",
+  width: 1280,
+  height: 853,
+  alt: "Vista al Canal Beagle desde Hostería Sloggett Ushuaia",
+};
+
+// Arma el title/description/openGraph/twitter de una página interna, consistente con el root layout.
+export function pageMetadata(title: string, description: string): Metadata {
+  const fullTitle = `${title} · ${site.name}`;
+  return {
+    title,
+    description,
+    openGraph: { title: fullTitle, description, images: [ogImage] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [ogImage.url] },
+  };
+}
 
 export const bookingEngineOrigin = "https://frame2.hotelpms.io";
 

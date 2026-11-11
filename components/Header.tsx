@@ -7,6 +7,9 @@ import { nav } from "@/lib/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
+// El CTA "Reservar" ya tiene su propio botón destacado, así que no se repite en la lista de links.
+const menuLinks = nav.filter((item) => item.href !== "/reservar");
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -17,7 +20,7 @@ export function Header() {
         <Logo />
 
         <nav className="hidden items-center gap-8 md:flex">
-          {nav.map((item) => {
+          {menuLinks.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
               <Link
@@ -50,7 +53,7 @@ export function Header() {
       {open && (
         <nav className="border-t border-cream/10 md:hidden">
           <div className="container-x flex flex-col gap-1 py-4">
-            {nav.map((item) => (
+            {menuLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

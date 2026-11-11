@@ -32,9 +32,9 @@ export const rooms: Room[] = [
       "Pensada para parejas. Cama matrimonial, baño privado y, según la habitación, vista a las montañas o al canal de Beagle.",
     features: [...common, "Ropa blanca y toallas", "TV"],
     photos: [
-      { label: "Habitación doble con cama matrimonial", src: "/images/habdobleysimple.jpeg" },
-      { label: "Baño privado", src: "/images/baño.jpeg" },
-      { label: "Toallas y amenities", src: "/images/toallajabon.jpeg" },
+      { label: "Habitación doble con cama matrimonial en Hostería Sloggett Ushuaia", src: "/images/habdobleysimple.jpeg" },
+      { label: "Baño privado de la habitación doble en Hostería Sloggett, Ushuaia", src: "/images/baño.jpeg" },
+      { label: "Toallas y amenities de cortesía en Hostería Sloggett Ushuaia", src: "/images/toallajabon.jpeg" },
     ],
   },
   {
@@ -50,9 +50,9 @@ export const rooms: Room[] = [
       "Para dos viajeros que prefieren camas separadas. Dos camas individuales, baño privado y vista a las montañas o al canal.",
     features: [...common, "Ropa blanca y toallas", "Caja de seguridad"],
     photos: [
-      { label: "Habitación twin con dos camas", src: "/images/hab1.jpeg" },
-      { label: "Habitación twin", src: "/images/hab4.jpeg" },
-      { label: "Caja de seguridad en la habitación", src: "/images/cajafuerte.jpeg" },
+      { label: "Habitación twin con dos camas individuales en Hostería Sloggett Ushuaia", src: "/images/hab1.jpeg" },
+      { label: "Detalle de la habitación twin en Hostería Sloggett Ushuaia", src: "/images/hab4.jpeg" },
+      { label: "Caja de seguridad en la habitación twin de Hostería Sloggett Ushuaia", src: "/images/cajafuerte.jpeg" },
     ],
   },
   {
@@ -68,9 +68,9 @@ export const rooms: Room[] = [
       "La categoría superior de la hostería: cama matrimonial, baño privado y todo el confort para una estadía especial en Ushuaia.",
     features: [...common, "Ropa blanca y toallas", "TV"],
     photos: [
-      { label: "Suite con cama matrimonial", src: "/images/habdobleysimple2.jpeg" },
-      { label: "Suite", src: "/images/hab2.jpeg" },
-      { label: "Baño de la suite", src: "/images/bañovertical.jpeg" },
+      { label: "Suite con cama matrimonial en Hostería Sloggett Ushuaia", src: "/images/habdobleysimple2.jpeg" },
+      { label: "Detalle de la suite de Hostería Sloggett Ushuaia", src: "/images/hab2.jpeg" },
+      { label: "Baño privado de la suite en Hostería Sloggett Ushuaia", src: "/images/bañovertical.jpeg" },
     ],
   },
 ];
@@ -80,4 +80,7 @@ export const houseRules = [
   { title: "Desayuno continental", text: "Incluido, todos los días de 7:30 a 10:30" },
   { title: "Reserva y cancelación", text: "Se confirma con una seña de una noche. Cancelación sin cargo hasta 10 días antes" },
   { title: "Menores", text: "Bebés menores de 2 años sin cargo. Desde los 2 años abonan como adultos" },
+  { title: "Formas de pago", text: "Efectivo o tarjeta, sin recargo" },
+  { title: "Estacionamiento", text: "Gratuito dentro del predio, sujeto a disponibilidad" },
+  { title: "Mascotas", text: "No se aceptan mascotas" },
 ];

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { houseRules, rooms } from "@/lib/rooms";
+import { pageMetadata } from "@/lib/site";
 import { Icon } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
 
-export const metadata: Metadata = {
-  title: "Habitaciones",
-  description: "Habitaciones doble, twin y suite con baño privado y desayuno continental en Ushuaia.",
-};
+export const metadata: Metadata = pageMetadata(
+  "Habitaciones",
+  "Habitaciones doble, twin y suite con baño privado y desayuno continental en Ushuaia.",
+);
 
 export default function HabitacionesPage() {
   return (
