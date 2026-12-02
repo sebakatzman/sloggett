@@ -37,13 +37,17 @@ export const ogImage = {
   alt: "Vista al Canal Beagle desde Hostería Sloggett Ushuaia",
 };
 
-// Arma el title/description/openGraph/twitter de una página interna, consistente con el root layout.
-export function pageMetadata(title: string, description: string): Metadata {
+// Arma el title/description/canonical/openGraph/twitter de una página interna, consistente con el root layout.
+// `path` es la ruta de la página (ej. "/reservar") y se usa como URL canónica, así Google trata
+// /reservar?habitacion=... como la misma página que /reservar.
+export function pageMetadata(path: string, title: string, description: string): Metadata {
   const fullTitle = `${title} · ${site.name}`;
+  const url = `${site.url}${path}`;
   return {
     title,
     description,
-    openGraph: { title: fullTitle, description, images: [ogImage] },
+    alternates: { canonical: url },
+    openGraph: { title: fullTitle, description, url, images: [ogImage] },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [ogImage.url] },
   };
 }

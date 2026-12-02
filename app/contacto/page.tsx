@@ -4,6 +4,7 @@ import { Icon, type IconName } from "@/components/Icon";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = pageMetadata(
+  "/contacto",
   "Contacto",
   `Escribinos por WhatsApp o email. ${site.name}, Tierra del Fuego.`,
 );

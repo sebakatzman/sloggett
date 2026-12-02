@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { rooms, houseRules } from "@/lib/rooms";
 import { googleMapsSearchUrl, site, whatsappLink } from "@/lib/site";
 import { Icon, type IconName } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
+
+// Title, description y Open Graph vienen del root layout; acá solo se fija la URL canónica.
+export const metadata: Metadata = {
+  alternates: { canonical: site.url },
+};
 
 const highlights: { icon: IconName; title: string; text: string }[] = [
   { icon: "mountain", title: "Vista al canal", text: "Beagle y cordillera desde la casa" },

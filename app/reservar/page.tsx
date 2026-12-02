@@ -4,6 +4,7 @@ import { Icon } from "@/components/Icon";
 import { BookingEngine } from "./BookingEngine";
 
 export const metadata: Metadata = pageMetadata(
+  "/reservar",
   "Reservar",
   "Reservá online en Hostería Sloggett: disponibilidad y tarifas en tiempo real.",
 );

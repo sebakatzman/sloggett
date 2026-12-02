@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
 
 export const metadata: Metadata = pageMetadata(
+  "/habitaciones",
   "Habitaciones",
   "Habitaciones doble, twin y suite con baño privado y desayuno continental en Ushuaia.",
 );
